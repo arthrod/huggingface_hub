@@ -28,6 +28,7 @@ from huggingface_hub.lfs import LFS_MULTIPART_UPLOAD_COMMAND
 
 from ..utils import get_session, hf_raise_for_status, logging
 from ..utils._lfs import SliceFileObj
+from security import safe_command
 
 
 logger = logging.get_logger(__name__)
@@ -76,13 +77,11 @@ class LfsEnableCommand:
         if not os.path.isdir(local_path):
             print("This does not look like a valid git repo.")
             exit(1)
-        subprocess.run(
-            "git config lfs.customtransfer.multipart.path huggingface-cli".split(),
+        safe_command.run(subprocess.run, "git config lfs.customtransfer.multipart.path huggingface-cli".split(),
             check=True,
             cwd=local_path,
         )
-        subprocess.run(
-            f"git config lfs.customtransfer.multipart.args {LFS_MULTIPART_UPLOAD_COMMAND}".split(),
+        safe_command.run(subprocess.run, f"git config lfs.customtransfer.multipart.args {LFS_MULTIPART_UPLOAD_COMMAND}".split(),
             check=True,
             cwd=local_path,
         )

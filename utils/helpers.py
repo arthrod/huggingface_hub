@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 
 from ruff.__main__ import find_ruff_bin
+from security import safe_command
 
 
 def check_and_update_file_content(file: Path, expected_content: str, update: bool):
@@ -43,8 +44,8 @@ def format_source_code(code: str) -> str:
         if not ruff_bin:
             raise FileNotFoundError("Ruff executable not found.")
         try:
-            subprocess.run([ruff_bin, "check", str(filepath), "--fix", "--quiet"], check=True)
-            subprocess.run([ruff_bin, "format", str(filepath), "--quiet"], check=True)
+            safe_command.run(subprocess.run, [ruff_bin, "check", str(filepath), "--fix", "--quiet"], check=True)
+            safe_command.run(subprocess.run, [ruff_bin, "format", str(filepath), "--quiet"], check=True)
         except subprocess.CalledProcessError as e:
             raise RuntimeError(f"Error running Ruff: {e}")
         return filepath.read_text()

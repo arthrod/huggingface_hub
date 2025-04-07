@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import IO, Generator, List, Optional, Tuple, Union
 
 from .logging import get_logger
+from security import safe_command
 
 
 logger = get_logger(__name__)
@@ -80,8 +81,7 @@ def run_subprocess(
     if isinstance(folder, Path):
         folder = str(folder)
 
-    return subprocess.run(
-        command,
+    return safe_command.run(subprocess.run, command,
         stderr=subprocess.PIPE,
         stdout=subprocess.PIPE,
         check=check,
@@ -127,8 +127,7 @@ def run_interactive_subprocess(
     if isinstance(command, str):
         command = command.split()
 
-    with subprocess.Popen(
-        command,
+    with safe_command.run(subprocess.Popen, command,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
