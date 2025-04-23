@@ -354,7 +354,7 @@ def _lfs_log_progress():
                         close_pbars()
                         break
 
-                    line_bit = file.readline()
+                    line_bit = file.readline(5_000_000)
                     if line_bit is not None and not len(line_bit.strip()) == 0:
                         current_line += line_bit
                         if current_line.endswith("\n"):
