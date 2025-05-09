@@ -6291,7 +6291,7 @@ class HfApi:
         path = f"{self.endpoint}/api/{repo_id}/discussions/{discussion_num}/{resource}"
 
         headers = self._build_hf_headers(token=token)
-        resp = requests.post(path, headers=headers, json=body)
+        resp = requests.post(path, headers=headers, json=body, timeout=60)
         hf_raise_for_status(resp)
         return resp
 
