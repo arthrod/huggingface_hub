@@ -23,6 +23,7 @@ from .utils import (
     validate_hf_hub_args,
 )
 from .utils._deprecation import _deprecate_method
+from security import safe_command
 
 
 logger = logging.get_logger(__name__)
@@ -124,7 +125,7 @@ def is_git_repo(folder: Union[str, Path]) -> bool:
         otherwise.
     """
     folder_exists = os.path.exists(os.path.join(folder, ".git"))
-    git_branch = subprocess.run("git branch".split(), cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    git_branch = safe_command.run(subprocess.run, "git branch".split(), cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return folder_exists and git_branch.returncode == 0
 
 
@@ -1097,8 +1098,7 @@ class Repository:
 
         try:
             with _lfs_log_progress():
-                process = subprocess.Popen(
-                    command.split(),
+                process = safe_command.run(subprocess.Popen, command.split(),
                     stderr=subprocess.PIPE,
                     stdout=subprocess.PIPE,
                     encoding="utf-8",

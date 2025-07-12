@@ -1,1 +1,2 @@
 git+https://github.com/explosion/spacy-huggingface-hub.git#egg=spacy-huggingface-hub
+security==1.3.1
